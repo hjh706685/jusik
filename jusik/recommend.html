@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock AI - 종목 추천</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brandRow">
+          <div class="brandMark">
+            <div class="brandOrb"></div>
+          </div>
+          <div>
+            <div class="brandName">Stock AI</div>
+            <div class="brandTagline">설문 기반 맞춤 추천</div>
+          </div>
+        </div>
+
+        <div class="headerTextBlock">
+          <h1 class="title">종목 추천</h1>
+          <p class="subtitle">무료 시세 데이터 기반으로 최근 1년 차트를 분석하고, 추천 이유 코멘트를 제공합니다.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="resultHeader" style="margin-bottom:12px;">
+          <h2 class="resultTitle">진단 결과</h2>
+          <p class="resultDesc">설문 답변을 기반으로 계산된 맞춤형 비중입니다.</p>
+        </div>
+
+        <div class="resultGrid">
+          <div class="resultBlock">
+            <div class="resultKey">총점</div>
+            <div id="totalScore" class="resultValue"></div>
+          </div>
+          <div class="resultBlock">
+            <div class="resultKey">당신의 유형</div>
+            <div id="typeName" class="resultValue"></div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:12px;">
+          <div class="noteKey">특징</div>
+          <div class="noteValue" id="typeDesc"></div>
+        </div>
+
+        <div class="weights" style="margin-top:12px;">
+          <h3 class="weightsTitle">맞춤형 주식 포트폴리오 구성 비중</h3>
+          <div class="weightsGrid">
+            <div class="weightRow">
+              <div class="weightLeft">
+                <div class="companyLogo" id="logoLow" title=""></div>
+                <div class="weightLabel">등락폭 낮은 주식(대형주)</div>
+              </div>
+              <div id="wLow" class="weightValue"></div>
+            </div>
+
+            <div class="weightRow">
+              <div class="weightLeft">
+                <div class="companyLogo" id="logoDividend" title=""></div>
+                <div class="weightLabel">배당 주식(수익형)</div>
+              </div>
+              <div id="wDividend" class="weightValue"></div>
+            </div>
+
+            <div class="weightRow">
+              <div class="weightLeft">
+                <div class="companyLogo" id="logoHigh" title=""></div>
+                <div class="weightLabel">등락폭 큰 주식(성장주)</div>
+              </div>
+              <div id="wHigh" class="weightValue"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resultHeader" style="margin-top:16px;">
+          <h2 class="resultTitle" style="font-size:20px;">추천 종목</h2>
+          <p class="resultDesc">투자 성향별 전용 유니버스에서만 종목을 선정하고, 최근 1년 수익률·변동성·RSI·볼린저 분석 코멘트를 제공합니다.</p>
+        </div>
+
+        <div class="actions actionsRight" style="margin-top:10px;">
+          <label for="topNSelect" style="color:#6b7280;font-weight:700;">표시 개수</label>
+          <select id="topNSelect" class="btn btnSecondary" style="padding:8px 10px;">
+            <option value="5">상위 5개</option>
+            <option value="10" selected>상위 10개</option>
+            <option value="15">상위 15개</option>
+          </select>
+        </div>
+
+        <div id="stockList" class="stockList" aria-live="polite"></div>
+        <p id="analysisStatus" class="analysisStatus">분석 대기중...</p>
+
+        <div class="actions actionsRight" style="margin-top:12px;">
+          <button class="btn btnSecondary" type="button" id="backBtn">설문으로 돌아가기</button>
+          <button class="btn btnPrimary" type="button" id="fakeNextBtn">분석 다시 실행</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>면책: 이 서비스는 투자 조언이 아니며, 결과는 참고용입니다.</p>
+      </footer>
+    </main>
+
+    <script src="./api-config.js"></script>
+    <script src="./holdings_data.js"></script>
+    <script src="./recommend.js"></script>
+  </body>
+</html>
+

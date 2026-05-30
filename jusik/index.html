@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>주식 투자성향 설문</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brandRow">
+          <div class="brandMark">
+            <div class="brandOrb"></div>
+          </div>
+          <div>
+            <div class="brandName">Stock AI</div>
+            <div class="brandTagline">당신의 투자 성향을 이해하는 주식 파트너</div>
+          </div>
+        </div>
+        <div class="headerTextBlock">
+          <h1 class="title">투자 성향 인텔리전스 설문</h1>
+          <p class="subtitle">몇 분의 설문으로 개인화된 주식 포트폴리오 가이드를 생성합니다.</p>
+        </div>
+      </header>
+
+      <section id="homePanel" class="homePanel" aria-live="polite">
+        <div class="homeCard">
+          <div class="homeHero">
+            <div class="homeText">
+              <h2 class="homeBig">투자 성향을<br />정확하게 이해하세요</h2>
+              <p class="homeSmall">몇 분의 설문으로 개인화된 주식 포트폴리오 가이드를 생성합니다. 결과는 로컬에서 즉시 계산됩니다.</p>
+            </div>
+
+            <div class="homeActions">
+              <button id="startSurveyBtn" type="button" class="btn btnPrimary btnStart">설문 시작</button>
+            </div>
+
+            <div class="homeMetaRow">
+              10문항 · 결과는 로컬에서 즉시 계산
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="surveyPanel" class="card surveyPanel" aria-live="polite" hidden>
+        <div id="stepBar" class="stepBar">
+          <div class="stepMeta">
+            <span id="stepLabel">문항 1/10</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="progressFill" class="progressFill"></div>
+          </div>
+        </div>
+
+        <form id="surveyForm" class="survey" novalidate>
+          <div class="question">
+            <h2 id="questionText" class="questionText"></h2>
+          </div>
+
+          <fieldset id="options" class="options" aria-label="선택지"></fieldset>
+
+          <div id="error" class="error" hidden>선택지를 먼저 골라주세요.</div>
+
+          <div class="actions">
+            <button id="backBtn" type="button" class="btn btnSecondary">이전</button>
+            <button id="nextBtn" type="submit" class="btn btnPrimary">다음</button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p>면책: 이 서비스는 투자 조언이 아니며, 결과는 참고용입니다.</p>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

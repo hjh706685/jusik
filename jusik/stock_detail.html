@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock AI - 종목 상세 분석</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-stock-detail">
+    <main class="container detailShell">
+      <header class="header detailHeader">
+        <div class="brandRow">
+          <div class="brandMark"><div class="brandOrb"></div></div>
+          <div>
+            <div class="brandName">Stock AI</div>
+            <div class="brandTagline">종목 상세 분석 · 웹</div>
+          </div>
+        </div>
+        <div class="headerTextBlock">
+          <h1 id="detailTitle" class="title">종목 상세</h1>
+          <p id="detailSubtitle" class="subtitle"></p>
+        </div>
+      </header>
+
+      <section class="card detailCard">
+        <div class="chartToolbarTop chartToolbarDesktop">
+          <input id="chartSearch" class="chartSearch" placeholder="티커 검색 (Enter)" />
+          <div class="toolbarScroll">
+            <button class="btn btnSecondary" id="range1m" type="button">1M</button>
+            <button class="btn btnSecondary" id="range1h" type="button">1H</button>
+            <button class="btn btnSecondary" id="range1d" type="button">1D</button>
+            <button class="btn btnSecondary" id="range1w" type="button">1W</button>
+            <button class="btn btnSecondary" id="range1y" type="button">1Y</button>
+            <button class="btn btnSecondary btnToolbarActive" id="typeCandleBtn" type="button">캔들</button>
+            <button class="btn btnSecondary" id="typeAreaBtn" type="button">영역</button>
+            <button class="btn btnSecondary" id="typeLineBtn" type="button">라인</button>
+            <button class="btn btnSecondary" id="indicatorBtn" type="button">지표</button>
+          </div>
+        </div>
+
+        <div class="chartLayoutDesktop">
+          <div class="chartMain chartMainDesktop">
+            <div class="chartControlsRow">
+              <button class="btn btnSecondary" id="zoomOutBtn" type="button">축소</button>
+              <button class="btn btnSecondary" id="zoomInBtn" type="button">확대</button>
+              <label class="chartToggle"><input id="toggleVolume" type="checkbox" checked /> 거래량</label>
+              <label class="chartToggle"><input id="toggleMA5" type="checkbox" checked /> MA5</label>
+              <label class="chartToggle"><input id="toggleMA20" type="checkbox" checked /> MA20</label>
+              <label class="chartToggle"><input id="toggleBB" type="checkbox" /> 볼린저</label>
+            </div>
+            <div id="ohlcLegend" class="ohlcLegend">십자선을 움직이면 OHLCV가 표시됩니다.</div>
+            <div class="chartSurface">
+              <div id="priceChart" class="lwChart lwChartDesktop"></div>
+              <div id="chartTooltip" class="chartTooltip" hidden></div>
+            </div>
+            <p id="chartMeta" class="analysisStatus"></p>
+          </div>
+        </div>
+
+        <div class="detailGrid detailGridDesktop">
+          <div class="detailSection">
+            <h2 class="detailTitle">기업 개요 및 투자 포인트</h2>
+            <p id="overviewText" class="detailBody"></p>
+          </div>
+
+          <div class="detailSection">
+            <h2 class="detailTitle">정량적 데이터 분석</h2>
+            <p id="quantText" class="detailBody"></p>
+          </div>
+
+          <div class="detailSection">
+            <h2 class="detailTitle">리스크 및 변동성 지표</h2>
+            <p id="riskText" class="detailBody"></p>
+          </div>
+
+          <div class="detailSection">
+            <h2 class="detailTitle">차트 해석 및 전망</h2>
+            <p id="outlookText" class="detailBody"></p>
+          </div>
+
+          <div class="detailSection detailSectionFull">
+            <h2 class="detailTitle">성향 적합 점수</h2>
+            <p id="fitScoreText" class="detailBody"></p>
+          </div>
+        </div>
+
+        <div class="actions actionsRight detailFooterActions">
+          <button class="btn btnSecondary" id="backBtn" type="button">추천 목록으로</button>
+        </div>
+      </section>
+    </main>
+    <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="./api-config.js"></script>
+    <script src="./stock_detail.js"></script>
+  </body>
+</html>
